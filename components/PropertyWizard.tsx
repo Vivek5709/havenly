@@ -83,11 +83,56 @@ export function PropertyWizard({
 
   const currentStepIndex = steps.findIndex((s) => s.id === currentStep);
 
-  const goToNextStep = () => {
-    if (currentStepIndex < steps.length - 1) {
-      setCurrentStep(steps[currentStepIndex + 1].id);
-    }
-  };
+  const validateCurrentStep = () => {
+  switch (currentStep) {
+    case "basic":
+      if (
+        !formData.title.trim() ||
+        !formData.category ||
+        !formData.city.trim() ||
+        !formData.state.trim()
+      ) {
+        alert("Please fill all required fields before continuing.");
+        return false;
+      }
+      return true;
+
+    case "images":
+      if (uploadedImages.length === 0) {
+        alert("Please upload at least one image.");
+        return false;
+      }
+      return true;
+
+    case "pricing":
+      if (
+        !formData.pricePerNight ||
+        parseFloat(formData.pricePerNight) <= 0
+      ) {
+        alert("Please enter a valid price.");
+        return false;
+      }
+      return true;
+
+    case "amenities":
+      if (selectedAmenities.length === 0) {
+        alert("Please select at least one amenity.");
+        return false;
+      }
+      return true;
+
+    default:
+      return true;
+  }
+};
+
+ const goToNextStep = () => {
+  if (!validateCurrentStep()) return;
+
+  if (currentStepIndex < steps.length - 1) {
+    setCurrentStep(steps[currentStepIndex + 1].id);
+  }
+};
 
   const goToPreviousStep = () => {
     if (currentStepIndex > 0) {
